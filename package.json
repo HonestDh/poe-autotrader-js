@@ -1,0 +1,93 @@
+{
+  "name": "poe-autotrader-js",
+  "version": "1.0.0",
+  "description": "PoE AutoTrader with ML detector - JavaScript/Electron version",
+  "main": "dist/main/index.js",
+  "author": "PoE AutoTrader",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HonestDh/poe-autotrader-js.git"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && electron .",
+    "build": "npm run build:vite && npm run build:electron",
+    "build:vite": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "make": "npm run build && electron-builder",
+    "make:dir": "npm run build && electron-builder --dir",
+    "release": "npm run build && electron-builder --publish always"
+  },
+  "dependencies": {
+    "@hurdlegroup/robotjs": "^0.12.3",
+    "electron-log": "^5.2.4",
+    "electron-store": "^8.2.0",
+    "electron-updater": "^6.8.11",
+    "onnxruntime-node": "^1.30.0",
+    "sharp": "^0.33.5",
+    "uuid": "^9.0.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "@types/uuid": "^9.0.7",
+    "@types/ws": "^8.5.10",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.12",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.poe.autotrader",
+    "productName": "PoE AutoTrader",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "src/models/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "src/models",
+        "to": "models",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "HonestDh",
+        "repo": "poe-autotrader-js"
+      }
+    ]
+  }
+}

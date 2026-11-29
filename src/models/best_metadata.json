@@ -1,0 +1,15 @@
+{
+  "export_date": "2026-04-10T23:12:22.704827",
+  "source_model": "runs/detect/runs/train/frame_detector/weights/best.pt",
+  "onnx_model": "runs\\detect\\runs\\train\\frame_detector\\weights\\best.onnx",
+  "model_format": "ONNX",
+  "input_size": 640,
+  "opset_version": 12,
+  "simplified": true,
+  "dynamic_shapes": false,
+  "training_epochs": 50,
+  "final_precision": 1.0,
+  "final_recall": 0.97136,
+  "final_mAP50": 0.99265,
+  "final_mAP50-95": 0.81805
+}

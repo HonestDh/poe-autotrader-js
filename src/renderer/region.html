@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang=ru>
+  <head>
+    <meta charset=UTF-8 />
+    <title>Выберите область поиска</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; cursor: crosshair; user-select: none; }
+      body::before { content: ''; position: fixed; inset: 0; background: rgba(0,0,0,0.35); }
+      body.drawing::before { display: none; }
+      #hint { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); color: #fff; font: 16px sans-serif; text-align: center; text-shadow: 0 0 4px #000; pointer-events: none; }
+      #box { position: fixed; border: 2px solid #ff3b3b; box-shadow: 0 0 0 9999px rgba(0,0,0,0.45); pointer-events: none; display: none; }
+      #size { position: fixed; color: #ff0; font: bold 14px sans-serif; text-shadow: 0 0 4px #000; pointer-events: none; display: none; }
+      #buttons { position: fixed; bottom: 5%; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+      button { padding: 6px 18px; font: 13px sans-serif; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div id=hint>Зажмите ЛКМ и выделите область<br />ESC — отмена</div>
+    <div id=box></div>
+    <div id=size></div>
+    <div id=buttons>
+      <button id=cancel>Отмена</button>
+      <button id=fullscreen>Весь экран</button>
+    </div>
+    <script type=module src=/region.ts></script>
+  </body>
+</html>
