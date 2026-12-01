@@ -26,7 +26,7 @@ app.commandLine.appendSwitch('disable-http-cache');
 // Configure logging
 log.transports.file.level = 'info';
 log.transports.console.level = 'debug';
-log.info('PoE AutoTrader starting...');
+log.info('PoEAT starting...');
 
 // Handle uncaught exceptions
 process.on('uncaughtException', (error) => {
@@ -162,7 +162,7 @@ function createWindow(): void {
   mainWindow = new BrowserWindow({
     width: 520,
     height: 650,
-    title: 'PoE AutoTrader',
+    title: 'PoEAT',
     webPreferences: {
       preload: path.join(__dirname, '..', 'preload', 'index.js'),
       contextIsolation: true,
@@ -340,7 +340,7 @@ function createTray(): void {
   }
 
   tray = new Tray(trayIcon);
-  tray.setToolTip('PoE AutoTrader');
+  tray.setToolTip('PoEAT');
 
   const contextMenu = Menu.buildFromTemplate([
     { label: 'Показать', click: () => mainWindow?.show() },

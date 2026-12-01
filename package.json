@@ -1,6 +1,6 @@
 {
   "name": "poe-autotrader-js",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "PoE AutoTrader with ML detector - JavaScript/Electron version",
   "main": "dist/main/index.js",
   "author": "PoE AutoTrader",
@@ -48,7 +48,7 @@
   },
   "build": {
     "appId": "com.poe.autotrader",
-    "productName": "PoE AutoTrader",
+    "productName": "PoEAT",
     "directories": {
       "output": "release"
     },

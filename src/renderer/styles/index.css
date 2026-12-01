@@ -466,6 +466,10 @@ body {
   color: var(--success);
 }
 
+.status-item .status-value.warn {
+  color: var(--warning);
+}
+
 .status-item .status-value.offline {
   color: var(--text-muted);
 }

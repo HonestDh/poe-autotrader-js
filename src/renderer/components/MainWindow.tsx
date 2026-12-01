@@ -202,6 +202,9 @@ const MainWindow: React.FC = () => {
   const [settings, setSettings] = useState<AppSettingsState>(DEFAULT_SETTINGS);
   const [prompt, setPrompt] = useState<PromptSpec | null>(null);
   const [showLogCategories, setShowLogCategories] = useState(false);
+  // Real detector state from the main process — `settings.useMLDetector` is
+  // just the checkbox; this is whether the ONNX model actually loaded.
+  const [mlActive, setMlActive] = useState(false);
 
   const addLog = useCallback((tabId: string, message: string) => {
     setLogs(prev => {
@@ -244,7 +247,8 @@ const MainWindow: React.FC = () => {
 
     setTabs(foundTabs);
     setActiveTabId(foundTabs[0].id);
-    await window.electron?.invoke('ml:init');
+    const mlResult = await window.electron?.invoke('ml:init') as { useML?: boolean } | null;
+    setMlActive(!!mlResult?.useML);
     await window.electron?.invoke('state:set', 'autotradeEnabled', settings.autotradeEnabled);
 
     for (const tab of foundTabs) {
@@ -255,6 +259,14 @@ const MainWindow: React.FC = () => {
     setConnectionStatus('connected');
     addLog(MAIN, `[INFO] Мониторинг запущен (${foundTabs.length} вкладок)`);
   }, [running, settings.autotradeEnabled, addLog]);
+
+  // 'model' = ONNX loaded, 'fallback' = checkbox on but model failed to load,
+  // 'off' = checkbox off.
+  const mlStatus = settings.useMLDetector
+    ? (mlActive
+        ? { value: 'model', label: 'YOLO' }
+        : { value: 'fallback', label: 'Fallback' })
+    : { value: 'off', label: 'выключен' };
 
   const handleToggleSetting = useCallback((key: keyof AppSettingsState | keyof SettingsShape, value: boolean | number | string | string[]) => {
     setSettings(prev => ({ ...prev, [key]: value }));
@@ -356,7 +368,7 @@ const MainWindow: React.FC = () => {
         <div className="app-brand">
           <div className="app-logo">◆</div>
           <div>
-            <div className="app-title">PoE AutoTrader</div>
+            <div className="app-title">PoEAT</div>
           </div>
         </div>
         <div className="header-actions">
@@ -427,8 +439,8 @@ const MainWindow: React.FC = () => {
           </span>
           <span className="status-item">
             <span className="status-key">ML</span>
-            <span className={settings.useMLDetector ? 'status-value online' : 'status-value offline'}>
-              {settings.useMLDetector ? 'включён' : 'выключен'}
+            <span className={mlStatus.value === 'model' ? 'status-value online' : mlStatus.value === 'fallback' ? 'status-value warn' : 'status-value offline'}>
+              {mlStatus.label}
             </span>
           </span>
         </div>
